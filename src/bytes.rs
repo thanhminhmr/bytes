@@ -631,10 +631,6 @@ impl Bytes {
     /// assert_eq!(b"aaabbbcccddd", &buf[..]);
     /// ```
     pub fn try_unsplit(&mut self, other: Bytes) -> Result<(), Bytes> {
-        if other.len() == 0 {
-            return Ok(());
-        }
-
         // Check if this block is right next to the other block
         let ptr = unsafe { self.ptr.add(self.len) };
         // ... and from the same backing data
